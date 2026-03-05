@@ -195,6 +195,12 @@ class NunchakuQwenImageDiTLoader:
         tuple
             A tuple containing the loaded and patched model.
         """
+
+        major, minor = torch.cuda.get_device_capability()
+        if major >= 10:
+            # Replace "int4" to "fp4" in model_name
+            model_name = model_name.replace('int4', 'fp4')
+
         model_path = get_full_path_or_raise("diffusion_models", model_name)
         sd, metadata = comfy.utils.load_torch_file(model_path, return_metadata=True)
 
