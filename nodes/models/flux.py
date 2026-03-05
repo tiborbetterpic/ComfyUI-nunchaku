@@ -207,6 +207,11 @@ class NunchakuFluxDiTLoader:
         """
         device = torch.device(f"cuda:{device_id}")
 
+        major, minor = torch.cuda.get_device_capability()
+        if major >= 10:
+            # Replace "int4" to "fp4" in model_path
+            model_path = model_path.replace('int4', 'fp4')
+            
         model_path = get_full_path_or_raise("diffusion_models", model_path)
 
         # Check if the device_id is valid
